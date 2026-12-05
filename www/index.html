@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Лео учит</title>
+<style>
+:root{--ink:#26214a;--card:#fff;--line:#e4defa;--s1:#9ec9ff;--s2:#eaf3ff;--h1:#fff;--h2:#dbe9f7}
+html[data-s=spring]{--s1:#8fd9ff;--s2:#e6ffd8;--h1:#7ed957;--h2:#5cc04a}
+html[data-s=summer]{--s1:#4fb8ff;--s2:#fff3b0;--h1:#4cc24a;--h2:#2f9e3a}
+html[data-s=autumn]{--s1:#f6b26b;--s2:#ffe6c2;--h1:#e0902f;--h2:#b9651b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-weight:700;background:linear-gradient(180deg,var(--s1),var(--s2)) fixed}
+main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 190px}
+.hills{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:0;overflow:hidden;pointer-events:none}
+.hills:before,.hills:after{content:"";position:absolute;width:120%;height:230px;border-radius:50%;bottom:-150px}
+.hills:before{left:-30%;background:var(--h1)}.hills:after{right:-30%;background:var(--h2);bottom:-175px}
+.scene{position:fixed;left:0;right:0;bottom:52px;z-index:1;display:flex;justify-content:space-around;font-size:38px;pointer-events:none}
+.sun{position:fixed;top:max(10px,env(safe-area-inset-top));right:16px;font-size:54px;z-index:0;pointer-events:none}
+.fl{position:fixed;top:-8vh;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--sx),112vh) rotate(360deg)}}
+h1{margin:0;font-size:30px;font-weight:800}
+.hero{text-align:center;padding:24px 0 6px}.hero .fox{font-size:92px;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.bubble,.say{background:var(--card);border-radius:20px;padding:12px 16px;margin:14px 0;box-shadow:0 5px 0 var(--line);font-size:18px}
+.chunk{border:0;border-radius:18px;background:var(--c,#7c5cff);color:#fff;font:inherit;font-weight:800;box-shadow:0 6px 0 var(--d,#5a3fd6);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.chunk:active{transform:translateY(4px);box-shadow:0 2px 0 var(--d,#5a3fd6)}
+input{width:100%;padding:14px;border-radius:18px;border:3px solid var(--line);font:inherit;font-weight:800;font-size:22px;color:var(--ink);margin-bottom:14px;text-align:center}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px}
+.grades .chunk{padding:14px 0;font-size:22px;opacity:.55}.grades .chunk.on{opacity:1;transform:translateY(-3px)}
+.go,.next{width:100%;padding:16px;font-size:22px;margin-top:12px}
+.err{min-height:26px;color:#c0392b;text-align:center}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 10px}.top .fox{font-size:50px}
+.lvl{flex:1;min-width:0}.lvl b{font-size:19px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp{height:14px;background:#fff9;border-radius:99px;overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#ff7a00);border-radius:99px;transition:width .5s}
+.pill{background:var(--card);border-radius:99px;padding:6px 12px;box-shadow:0 4px 0 var(--line);white-space:nowrap;border:0;font:inherit;font-weight:800;color:var(--ink)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.subj{display:flex;flex-direction:column;align-items:flex-start;padding:14px;text-align:left;min-height:120px}
+.subj .ic{font-size:44px;line-height:1}.subj b{font-size:20px}.subj small{font-size:15px;opacity:.9}
+.dots{display:flex;gap:5px;margin:8px 0 12px}.dots i{flex:1;height:10px;border-radius:9px;background:#fff8}.dots i.ok{background:#2bb673}.dots i.bad{background:#f25c54}.dots i.now{background:#fff;box-shadow:0 0 0 3px #26214a55}
+.meta{display:flex;justify-content:space-between;align-items:center}
+.back{background:#fff8;border:0;border-radius:99px;padding:6px 14px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.pic{font-size:50px;line-height:1.2;text-align:center;background:var(--card);border-radius:22px;padding:14px;margin:6px 0 10px;box-shadow:0 6px 0 var(--line);word-break:break-all}
+.q{font-size:25px;font-weight:800;margin:10px 0 14px;line-height:1.25}
+.opts{display:grid;gap:12px}.opts.big{grid-template-columns:1fr 1fr}
+.opt{padding:15px;font-size:21px;text-align:left;--c:#fff;--d:#d6cdf5;color:var(--ink)}.big .opt{font-size:44px;text-align:center}
+.opt.ok{--c:#2bb673;--d:#1f8f58;color:#fff}.opt.bad{--c:#f25c54;--d:#c23d36;color:#fff}
+.res{text-align:center;padding:16px 0}.res .big{font-size:88px;display:inline-block;animation:bob 1.6s infinite}
+.pop{position:fixed;z-index:9;font-size:26px;pointer-events:none;animation:pop .9s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+.aud{display:flex;gap:10px;margin:6px 0 8px}.aud .chunk{flex:1;padding:12px;font-size:18px}.foot{margin-top:18px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sun" id="sun"></div><div class="hills"></div><div class="scene" id="scene"></div><div id="fl"></div>
+<main id="app"></main>
+<script>
+// ---------- времена года ----------
+const SEAS={winter:{n:"Зима",sun:"🌥️",sc:["⛄","🎄","🌲","☃️","🎄"],p:["❄️","❄️","⛄"]},spring:{n:"Весна",sun:"🌤️",sc:["🌷","🌳","🐝","🌼","🌱"],p:["🌸","🌷","🦋"]},summer:{n:"Лето",sun:"☀️",sc:["🌻","🌴","🌳","🌻","🏖️"],p:["🌼","🦋","✨"]},autumn:{n:"Осень",sun:"🍂",sc:["🍁","🍄","🌰","🍂","🎃"],p:["🍂","🍁","🍃"]}};
+const ORDER=["winter","spring","summer","autumn"];
+function autoSeason(){const m=new Date().getMonth();return m==11||m<2?"winter":m<5?"spring":m<8?"summer":"autumn"}
+let season=localStorage.getItem("leo_season")||autoSeason();
+function applySeason(){const s=SEAS[season];document.documentElement.dataset.s=season;sun.textContent=s.sun;scene.innerHTML=s.sc.map(x=>"<span>"+x+"</span>").join("");
+ fl.innerHTML=Array.from({length:14},()=>`<span class="fl" style="left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*14}s;--sx:${Math.random()*80-40}px">${pick(s.p)}</span>`).join("")}
+function nextSeason(){season=ORDER[(ORDER.indexOf(season)+1)%4];localStorage.setItem("leo_season",season);applySeason();if(U)home()}
+
+// ---------- данные ----------
+const IT=`🐱 кошка cat a|🐶 собака dog a|🐘 слон elephant a|🦁 лев lion a|🐰 заяц rabbit a|🐸 лягушка frog a|🐟 рыба fish a|🐦 птица bird a|🐴 лошадь horse a|🐮 корова cow a|🐷 свинья pig a|🐻 медведь bear a|🐵 обезьяна monkey a|🐢 черепаха turtle a|🍎 яблоко apple f|🍌 банан banana f|🍞 хлеб bread f|🥕 морковь carrot f|🍉 арбуз watermelon f|🍓 клубника strawberry f|🧀 сыр cheese f|🥛 молоко milk f|🍪 печенье cookie f|🍊 апельсин orange f|⚽ мяч ball t|🚗 машина car t|🏠 дом house t|📚 книга book t|⏰ часы clock t|🌳 дерево tree t|🚲 велосипед bike t|✈️ самолёт plane t|🎒 рюкзак bag t|🎹 пианино piano t`.split("|").map(s=>s.split(" "));
+const ANI=IT.filter(x=>x[3]=="a"),CAT={a:"животное",f:"еда",t:"предмет"};
+const PROF=[["👩‍⚕️","врач"],["👨‍🍳","повар"],["👨‍🚒","пожарный"],["👩‍🏫","учитель"],["👨‍✈️","лётчик"],["👨‍🌾","фермер"],["👮","полицейский"],["👩‍🎨","художник"]];
+const HAB=[["🐻","лес"],["🐟","вода"],["🐪","пустыня"],["🐧","Антарктида"],["🐒","джунгли"],["🐄","ферма"],["🦅","горы"]];
+const MON=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"],MG=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const DAYS=["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"];
+const ANT=[["большой","маленький"],["горячий","холодный"],["день","ночь"],["высокий","низкий"],["быстро","медленно"],["добрый","злой"],["светлый","тёмный"],["чистый","грязный"],["сильный","слабый"],["рано","поздно"]];
+const PL=[["кот","коты","коты́","котья"],["дом","дома","домы","домья"],["друг","друзья","други","друга"],["лист","листья","листы","листа"],["стул","стулья","стулы","стула"],["глаз","глаза","глазы","глазья"]];
+const NUM=["one","two","three","four","five","six","seven","eight","nine","ten"];
+const COL=[["🍌","жёлтый"],["🍎","красный"],["🥕","оранжевый"],["🍉","зелёный"],["🍓","красный"],["🍊","оранжевый"],["🐸","зелёный"],["🧀","жёлтый"],["☁️","белый"]],COLN=["красный","синий","зелёный","жёлтый","оранжевый","белый","фиолетовый"];
+const B={r:{1:[["Какая буква обозначает гласный звук?","А","Т","К"],["Сколько букв в слове «дом»?","3","2","4"],["Какое слово обозначает предмет?","стол","бежать","красный"],["Как пишется: ж_раф?","И","Ы","Е"]],
+2:[["Вставь букву: тр_ва","А","О","И"],["Парная согласная: сугро_","Б","П","В"],["Какое слово — прилагательное?","красивый","красота","красить"],["Сколько слов в предложении «Мама мыла раму»?","3","2","4"]],
+3:[["Сколько падежей в русском языке?","6","5","7"],["Корень в слове «водный»","вод","водн","ный"],["Приставка в слове «подарок»","по-","под-","до-"],["Склонение слова «книга»","1-е","2-е","3-е"]],
+4:[["Спряжение глагола «писать»","1-е","2-е","3-е"],["Падеж: «нет книги»","родительный","дательный","винительный"],["Какое слово — наречие?","быстро","быстрый","быстрота"],["Окончание: на дорог_","е","и","у"]]},
+e:{1:[["Какое время года после зимы?","весна","лето","осень"],["Сколько дней в неделе?","7","5","10"],["Что нужно растениям для роста?","свет и вода","только лёд","музыка"]],
+2:[["Какая планета ближе всех к Солнцу?","Меркурий","Венера","Земля"],["Сколько месяцев в году?","12","10","11"],["Что такое Солнце?","звезда","планета","спутник"],["Какой орган качает кровь?","сердце","лёгкие","желудок"]],
+3:[["Каким газом мы дышим?","кислород","гелий","водород"],["Столица России","Москва","Казань","Тверь"],["Лёд — это какое состояние воды?","твёрдое","жидкое","газообразное"],["Что такое компас?","прибор для ориентирования","часы","термометр"]],
+4:[["Сколько материков на Земле?","6","5","7"],["Самый большой океан","Тихий","Атлантический","Индийский"],["Самая длинная река Европы","Волга","Дон","Нева"],["Кто в цепи питания производитель?","растение","заяц","волк"]]},
+en:[["Как по-английски «Привет»?","Hello","Goodbye","Thanks"],["Переведи: I am a boy","Я мальчик","Я девочка","Я учитель"],["Как по-английски «Спасибо»?","Thank you","Please","Sorry"],["Переведи: red","красный","синий","зелёный"],["Как по-английски «понедельник»?","Monday","Sunday","Friday"]],
+lit:{1:[["Закончи пословицу: «Без труда не вытащишь и рыбку из…»","пруда","реки","моря"],["Кто написал «Муху-цокотуху»?","К. Чуковский","А. Пушкин","С. Маршак"],["Как называется сказка про деда, бабу и круглый хлебец?","Колобок","Репка","Теремок"],["Как называется автор стихов?","поэт","художник","повар"],["Закончи пословицу: «Тише едешь — …»","дальше будешь","быстрее придёшь","меньше шума"]],
+2:[["Кто автор «Сказки о рыбаке и рыбке»?","А. Пушкин","Л. Толстой","И. Крылов"],["Закончи пословицу: «Семь раз отмерь, один раз…»","отрежь","сшей","купи"],["Как называется короткое произведение с моралью, где героями часто бывают животные?","басня","загадка","рассказ"],["Кто автор басни «Ворона и Лисица»?","И. Крылов","А. Пушкин","К. Чуковский"],["Как называются повторяющиеся созвучные окончания строк в стихах?","рифма","сюжет","заголовок"]],
+3:[["Что такое рифма?","созвучие концов строк","название книги","главный герой"],["Кто написал «Каштанку»?","А. Чехов","Л. Толстой","М. Горький"],["Что такое эпитет?","образное определение","вид рассказа","рифма"],["Кто написал «Золотой ключик, или Приключения Буратино»?","А. Толстой","Л. Толстой","Н. Носов"],["Как называется народное произведение о подвигах богатырей?","былина","басня","повесть"]],
+4:[["Что такое олицетворение?","наделение предметов свойствами живых существ","сравнение со словом «как»","повтор слов"],["Кто автор сказки «Аленький цветочек»?","С. Аксаков","А. Пушкин","П. Ершов"],["К какому жанру относится «Конёк-Горбунок»?","сказка в стихах","басня","былина"],["Что такое метафора?","скрытое сравнение","повтор звуков","рифма"],["Кто автор сборника «Малахитовая шкатулка»?","П. Бажов","А. Пушкин","Д. Мамин-Сибиряк"]]}};
+
+// ---------- помощники ----------
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const Qn=(p,q,a,o,big,say)=>({p,q,a:String(a),o:o.map(String),big:!!big,say});
+const tq=t=>Qn("",t[0],t[1],shuf(t.slice(1)));
+const numO=a=>{const s=new Set([a]);for(const d of shuf([1,2,3,-1,-2,-3,10,-10])){if(s.size>=4)break;if(a+d>=0)s.add(a+d)}return shuf([...s])};
+const txtO=(a,pool)=>shuf([a,...shuf(pool.filter(x=>x!=a)).slice(0,3)]);
+const roman=n=>{let r="";[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+const mathQ=g=>{let a,b,c,t,x,k;
+ if(g==1){if(rnd(0,1)){a=rnd(1,10);b=rnd(1,10);t=a+" + "+b;x=a+b}else{a=rnd(5,20);b=rnd(1,a);t=a+" − "+b;x=a-b}}
+ else if(g==2){k=rnd(0,2);if(k==0){a=rnd(10,60);b=rnd(10,39);t=a+" + "+b;x=a+b}else if(k==1){a=rnd(30,99);b=rnd(10,a);t=a+" − "+b;x=a-b}else{a=rnd(2,5);b=rnd(2,9);t=a+" × "+b;x=a*b}}
+ else if(g==3){k=rnd(0,2);if(k==0){a=rnd(2,9);b=rnd(2,9);t=a+" × "+b;x=a*b}else if(k==1){b=rnd(2,9);x=rnd(2,9);t=b*x+" ÷ "+b}else{a=rnd(100,600);b=rnd(100,350);t=a+" + "+b;x=a+b}}
+ else{k=rnd(0,3);if(k==0){a=rnd(12,99);b=rnd(3,9);t=a+" × "+b;x=a*b}else if(k==1){b=rnd(3,9);x=rnd(12,99);t=b*x+" ÷ "+b}else if(k==2){a=rnd(2,9);b=rnd(2,9);c=rnd(1,20);t=c+" + "+a+" × "+b;x=c+a*b}else{a=rnd(1000,5000);b=rnd(100,999);t=a+" + "+b;x=a+b}}
+ return Qn("",t+" = ?",x,numO(x))};
+
+// ---------- генераторы ----------
+const OBJ=[["яблоко","яблока","яблок"],["груша","груши","груш"],["конфета","конфеты","конфет"],["тетрадь","тетради","тетрадей"],["книга","книги","книг"],["карандаш","карандаша","карандашей"],["марка","марки","марок"]];
+const pl=(n,f)=>{const a=n%10,b=n%100;return n+" "+(a==1&&b!=11?f[0]:a>1&&a<5&&(b<12||b>14)?f[1]:f[2])};
+const UCH=["ученик","ученика","учеников"],HR=["час","часа","часов"],BOX=["ящик","ящика","ящиков"];
+const word=g=>{const o=pick(OBJ),r=rnd;let a,b,k,m,v,h,x,L;
+ if(g==1){a=r(6,15);b=r(1,a-1);const s=r(2,9),t=r(2,9);L=[
+  ["В корзине было "+pl(a,o)+". "+pl(b,o)+" забрали. Сколько "+o[2]+" осталось?",a-b],
+  ["В первой коробке — "+pl(s,o)+", во второй — "+pl(t,o)+". Сколько "+o[2]+" всего в двух коробках?",s+t],
+  ["Было "+pl(s,o)+". Положили ещё "+pl(t,o)+". Сколько "+o[2]+" стало?",s+t]]}
+ else if(g==2){k=r(2,6);m=r(2,9);a=r(20,40);b=r(10,a-1);const c=r(20,30),d=r(5,c-5);L=[
+  ["В каждой из "+k+" коробок лежит по "+pl(m,o)+". Сколько "+o[2]+" всего?",k*m],
+  ["В первом классе "+pl(a,UCH)+", во втором — "+pl(b,UCH)+". На сколько учеников в первом классе больше?",a-b],
+  ["В классе "+pl(c,UCH)+", из них "+d+" — мальчики. Сколько девочек в классе?",c-d]]}
+ else if(g==3){k=r(2,9);x=r(2,9);v=r(40,90);h=r(2,6);a=r(3,12);b=r(2,9);m=r(10,30);const n=r(3,9),c=r(2,20);L=[
+  [pl(k*x,o)+" разделили поровну между "+k+" детьми. Сколько "+o[2]+" получил каждый ребёнок?",x],
+  ["Поезд идёт со скоростью "+v+" км/ч. Сколько километров он проедет за "+pl(h,HR)+"?",v*h],
+  ["Длина прямоугольника "+a+" см, ширина "+b+" см. Найди его площадь (в см²).",a*b],
+  ["В магазин привезли "+pl(n,BOX)+" по "+pl(m,o)+". "+pl(c,o)+" продали. Сколько "+o[2]+" осталось?",n*m-c]]}
+ else{k=r(3,9);x=r(5,30);v=r(10,25);h=r(2,6);const p=r(12,45),n=r(3,9),c=r(120,480),pay=Math.ceil((c+1)/100)*100;a=r(3,12);b=r(a+1,a+8);L=[
+  ["Велосипедист проехал "+v*h+" км за "+pl(h,HR)+". С какой скоростью он ехал (в км/ч)?",v],
+  ["Одна тетрадь стоит "+p+" руб. Сколько рублей надо заплатить за "+pl(n,OBJ[3])+"?",p*n],
+  ["Книга стоит "+c+" руб. Покупатель дал "+pay+" руб. Сколько рублей сдачи он получит?",pay-c],
+  ["Задумали число. Если его умножить на "+k+", получится "+k*x+". Какое число задумали?",x],
+  ["Периметр прямоугольника "+2*(a+b)+" см, одна сторона — "+a+" см. Найди другую сторону (в см).",b]]}
+ const z=pick(L);return Qn("📝","Задача. "+z[0],z[1],numO(z[1]))};
+const NA=ANI.filter(x=>x[2]!="fish");
+const listen=g=>{const t=g<2?rnd(0,1):rnd(0,3),it=pick(IT);
+ if(t==0)return Qn("","Послушай слово и выбери картинку",it[0],shuf([it[0],...shuf(IT.filter(x=>x!=it)).slice(0,3).map(x=>x[0])]),1,it[2]);
+ if(t==1){const n=rnd(1,g<3?10:20);return Qn("","Послушай число и выбери его",n,numO(n).filter(x=>x>0),0,String(n))}
+ if(t==2)return Qn("","Послушай слово. Как оно пишется?",it[2],txtO(it[2],IT.map(x=>x[2])),0,it[2]);
+ const a=pick(NA),n=rnd(1,5),w=a[2],say="I have "+(n==1?(/^[aeiou]/.test(w)?"an ":"a ")+w:NUM[n-1]+" "+w+"s"),s=new Set([a[0].repeat(n)]);let z=0;
+ while(s.size<4&&z++<40)s.add(rnd(0,1)?a[0].repeat(rnd(1,5)):pick(NA)[0].repeat(n));
+ return Qn("","Послушай предложение и выбери картинку",a[0].repeat(n),shuf([...s]),1,say)};
+const AUD='<div class="aud"><button class="chunk" style="--c:#4a7dff;--d:#2f5fd6" onclick="speak(.95)">🔊 Послушать</button><button class="chunk" style="--c:#7c5cff;--d:#5a3fd6" onclick="speak(.55)">🐢 Медленно</button></div><div class="err" id="am"></div>';
+function speak(r){const q=Q&&Q.l[Q.i];if(!q||!q.say)return;const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
+ try{if(T){T.speak({text:q.say,lang:"en-US",rate:r,pitch:1,volume:1});return}
+ if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.say);u.lang="en-US";u.rate=r;speechSynthesis.speak(u);return}}catch(e){}
+ document.getElementById("am").textContent="На этом устройстве нет озвучки"}
+const GEN={
+m(g){const it=pick(IT),k=rnd(0,9),e=it[0];
+ if(k==0&&g<=2){const n=rnd(2,g==1?8:12);return Qn(e.repeat(n),"Сколько здесь предметов?",n,numO(n))}
+ if(k==1&&g==1){const a=rnd(1,5),b=rnd(1,5);return Qn(e.repeat(a)+" ➕ "+e.repeat(b),"Сколько всего?",a+b,numO(a+b))}
+ if(k==2&&g<=3){const a=rnd(1,g==1?10:g==2?99:999),b=rnd(1,g==1?10:g==2?99:999);return Qn("","Выбери знак: "+a+" ? "+b,a>b?">":a<b?"<":"=",[">","<","="])}
+ if(k==3&&g>=2){const x=rnd(2,12),b=rnd(2,15);return g==2||rnd(0,1)?Qn("","Найди x:  x + "+b+" = "+(x+b),x,numO(x)):Qn("","Найди x:  x × "+(b%8+2)+" = "+x*(b%8+2),x,numO(x))}
+ if(k==4&&g<=2){const n=rnd(2,40);return Qn("","Число "+n+" — какое?",n%2?"нечётное":"чётное",["чётное","нечётное"])}
+ if(k==5||k==9)return word(g);
+ if(k==6&&g>=3){const s=rnd(2,12);return g==3?Qn("📐","Сторона квадрата "+s+" см. Чему равен периметр?",4*s,numO(4*s)):Qn("📐","Прямоугольник "+s+" см на "+(s+3)+" см. Чему равен периметр?",2*(2*s+3),numO(2*(2*s+3)))}
+ if(k==7&&g==4){const n=rnd(4,39);return Qn("🏛️","Какое число записано: "+roman(n)+"?",n,numO(n))}
+ if(k==8&&g==4){const n=rnd(101,999);return Qn("","Округли "+n+" до десятков",Math.round(n/10)*10,numO(Math.round(n/10)*10).map(x=>x))}
+ return mathQ(g)},
+r(g){const k=rnd(0,6),it=pick(IT);
+ if(k==0)return tq(pick(B.r[g]));
+ if(k==1){const n=(it[1].match(/[аеёиоуыэюя]/gi)||[]).length;return Qn(it[0],"Сколько слогов в слове «"+it[1]+"»?",n,numO(n).filter(x=>x>0))}
+ if(k==2&&g<=2){const L=it[1][0].toUpperCase();return Qn(it[0],"С какой буквы начинается это слово?",L,txtO(L,"АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ".split("")))}
+ if(k==3){const p=pick(ANT);return Qn("↔️","Подбери антоним к слову «"+p[0]+"»",p[1],txtO(p[1],ANT.map(x=>x[1])))}
+ if(k==4&&g>=2){const p=pick(PL);return Qn("👥","Множественное число слова «"+p[0]+"»",p[1],shuf(p.slice(1)))}
+ if(k==5&&g==1){return Qn("","Сколько гласных в слове «"+it[1]+"»?",(it[1].match(/[аеёиоуыэюя]/gi)||[]).length,numO((it[1].match(/[аеёиоуыэюя]/gi)||[]).length))}
+ return Qn(it[0],"Как называется то, что на картинке?",it[1],txtO(it[1],IT.map(x=>x[1])))},
+e(g){const k=rnd(0,6),it=pick(IT);
+ if(k==0)return tq(pick(B.e[g]));
+ if(k==1)return Qn(it[0],"Что это — животное, еда или предмет?",CAT[it[3]],["животное","еда","предмет"]);
+ if(k==2){const a=pick(ANI);return Qn(a[0],"Какое это животное?",a[1],txtO(a[1],ANI.map(x=>x[1])))}
+ if(k==3){const p=pick(PROF);return Qn(p[0],"Кто это? Назови профессию",p[1],txtO(p[1],PROF.map(x=>x[1])))}
+ if(k==4){const h=pick(HAB);return Qn(h[0],"Где живёт это животное?",h[1],txtO(h[1],HAB.map(x=>x[1])))}
+ if(k==5&&g>=2){const i=rnd(0,11);return Qn("📅","Какой месяц идёт после слова «"+MON[i]+"»?",MON[(i+1)%12],txtO(MON[(i+1)%12],MON))}
+ const i=rnd(0,6);return Qn("📆","Какой день недели идёт после дня «"+DAYS[i]+"»?",DAYS[(i+1)%7],txtO(DAYS[(i+1)%7],DAYS))},
+en(g){const it=pick(IT),k=rnd(0,9);if(k>=5)return listen(g);
+ if(k==0&&g>=3)return tq(pick(B.en));
+ if(k==1&&g>=3)return Qn("","Как по-английски «"+it[1]+"»?",it[2],txtO(it[2],IT.map(x=>x[2])));
+ if(k==2){const n=rnd(1,10);return Qn("🔢","Как по-английски число "+n+"?",NUM[n-1],txtO(NUM[n-1],NUM))}
+ if(k==3){const c=pick(COL);const w={"красный":"red","синий":"blue","зелёный":"green","жёлтый":"yellow","оранжевый":"orange","белый":"white","фиолетовый":"violet"};return Qn(c[0],"Какого цвета предмет? Ответь по-английски",w[c[1]],txtO(w[c[1]],Object.values(w)))}
+ return Qn(it[0],"Как это называется по-английски?",it[2],txtO(it[2],IT.map(x=>x[2])))},
+l(g){const k=rnd(0,4),s=shuf(IT).slice(0,4);
+ if(k==0){const cs=shuf(["a","f","t"]),X=shuf(IT.filter(x=>x[3]==cs[0])).slice(0,3),Y=pick(IT.filter(x=>x[3]==cs[1]));return Qn("","Какой предмет лишний?",Y[0],shuf(X.map(x=>x[0]).concat(Y[0])),1)}
+ if(k==1){const A=s[0][0],Bb=s[1][0];return Qn((g<=2?[A,Bb,A,Bb,A]:[A,A,Bb,A,A]).join(" ")+" ❓","Что будет дальше?",Bb,shuf(s.map(x=>x[0])),1)}
+ if(k==2){const d=pick({1:[1,2],2:[2,5,10],3:[3,4,6,25],4:[7,9,12,50]}[g]),st=rnd(1,12),sq=[0,1,2,3].map(i=>st+d*i);return Qn(sq.join(", ")+", ❓","Какое число следующее?",st+d*4,numO(st+d*4))}
+ if(k==3){let n1=rnd(2,9),n2=rnd(2,9);if(n1==n2)n2++;const e=s[0][0],A=e.repeat(n1),Bb=e.repeat(n2);return Qn("","Где предметов больше?",n1>n2?A:Bb,[A,Bb],1)}
+ if(g>=2){const a=rnd(1,6),b=rnd(1,9),A=s[0][0],Bb=s[1][0];return Qn(A+" + "+A+" = "+2*a+"\n"+A+" + "+Bb+" = "+(a+b),"Чему равно "+Bb+" ?",b,numO(b))}
+ return Qn("","Какой предмет лишний?",s[0][0],shuf(s.map(x=>x[0])),1)},
+lit(g){return tq(pick(B.lit[g]))}};
+const SUBJ={m:["Математика","🔢","#ff6b6b","#d94a4a"],r:["Русский язык","✏️","#f5a300","#c98400"],e:["Окружающий мир","🌍","#2bb673","#1f8f58"],en:["Английский","🔤","#7c5cff","#5a3fd6"],l:["Логика","🧩","#00a8cc","#007f9c"],lit:["Литературное чтение","📖","#ff6fb1","#d9498c"]};
+const GC=["#ff6b6b","#f5a300","#2bb673","#4a7dff"],GD=["#d94a4a","#c98400","#1f8f58","#2f5fd6"];
+const PRAISE=["Супер!","Так держать!","Ты молодец!","Отлично!","Вот это да!"],OOPS=["Ничего, бывает!","В следующий раз получится!","Запомни ответ — и вперёд!"];
+
+// ---------- ученики (хранятся на устройстве) ----------
+let USERS={},U=null,Q=null,selG=0;const app=document.getElementById("app");
+try{USERS=JSON.parse(localStorage.getItem("leo_users")||"{}")}catch(e){}
+const save=()=>{try{if(U)USERS[U.name.toLowerCase()]=U;localStorage.setItem("leo_users",JSON.stringify(USERS))}catch(e){}};
+const lvl=s=>Math.floor(s/20)+1;
+function loginView(msg,name){let g="";for(let i=1;i<=4;i++)g+=`<button class="chunk ${selG==i?"on":""}" style="--c:${GC[i-1]};--d:${GD[i-1]}" onclick="setG(${i})">${i}</button>`;
+ app.innerHTML=`<div class="hero"><div class="fox">🦊</div><h1>Привет! Я Лео</h1></div><div class="bubble">Придумай логин и выбери класс. Пароль не нужен!</div><input id="lg" maxlength="20" placeholder="Твой логин" autocomplete="off" value="${esc(name||"")}"><div class="grades">${g}</div><div class="err">${msg||""}</div><button class="chunk go" onclick="enter()">Поехали! 🚀</button>`}
+function setG(i){selG=i;document.querySelectorAll(".grades .chunk").forEach((b,j)=>b.classList.toggle("on",j+1==i))}
+function enter(){const name=document.getElementById("lg").value.trim().slice(0,20);if(!name)return loginView("Введи логин");
+ const ex=USERS[name.toLowerCase()];if(ex){U=ex;if(selG)U.grade=selG}else{if(!selG)return loginView("Выбери свой класс",name);U={name,grade:selG,stars:0,done:{}}}
+ save();localStorage.setItem("leo_cur",U.name.toLowerCase());home()}
+function home(){Q=null;let g="",s="";for(let i=1;i<=4;i++)g+=`<button class="chunk ${U.grade==i?"on":""}" style="--c:${GC[i-1]};--d:${GD[i-1]}" onclick="U.grade=${i};save();home()">${i}</button>`;
+ for(const k in SUBJ){const v=SUBJ[k];s+=`<button class="chunk subj" style="--c:${v[2]};--d:${v[3]}" onclick="start('${k}')"><span class="ic">${v[1]}</span><b>${v[0]}</b><small>Решено: ${U.done[k]||0}</small></button>`}
+ app.innerHTML=`<div class="top"><div class="fox">🦊</div><div class="lvl"><b>${esc(U.name)} · уровень ${lvl(U.stars)}</b><div class="xp"><i style="width:${U.stars%20*5}%"></i></div></div><button class="pill" onclick="nextSeason()" aria-label="Сменить время года">${SEAS[season].sc[0]} ${SEAS[season].n}</button><div class="pill">⭐ ${U.stars}</div></div>
+ <div class="bubble">${pick(["Куда отправимся сегодня?","Выбирай приключение!","Собери ещё звёздочек!"])}</div><div class="grades">${g}</div><div class="sg">${s}</div><div class="foot"><button class="back" onclick="localStorage.removeItem('leo_cur');U=null;selG=0;loginView()">Сменить ученика</button></div>`}
+function start(k){const l=[],seen={};const N=k=="lit"?5:10;for(let i=0;i<N;i++){let q,t=0,key;do{q=GEN[k](U.grade);key=q.q+q.p+(q.say||"");t++}while(seen[key]&&t<15);seen[key]=1;l.push(q)}Q={k,l,i:0,s:0,streak:0,res:[],locked:false};show()}
+function show(){const q=Q.l[Q.i],v=SUBJ[Q.k];
+ app.innerHTML=`<div class="meta"><button class="back" onclick="home()">← Назад</button><span>${v[1]} ${v[0]}</span><span>${Q.streak>1?"🔥 "+Q.streak:"&nbsp;"}</span></div><div class="dots">${Q.l.map((_,i)=>`<i class="${i<Q.i?Q.res[i]:i==Q.i?"now":""}"></i>`).join("")}</div>
+ ${q.say?AUD:""}${q.p?`<div class="pic" style="white-space:pre-line">${q.p}</div>`:""}<div class="q" style="white-space:pre-line">${q.q}</div><div class="opts ${q.big?"big":""}">${q.o.map((o,i)=>`<button class="chunk opt" onclick="choose(${i})">${esc(o)}</button>`).join("")}</div><div id="nx"></div>`;if(q.say)setTimeout(()=>speak(.95),300)}
+function choose(i){if(Q.locked)return;Q.locked=true;const q=Q.l[Q.i],bs=document.querySelectorAll(".opt"),good=q.o[i]==q.a;
+ bs.forEach((b,j)=>{if(q.o[j]==q.a)b.classList.add("ok");else if(j==i)b.classList.add("bad")});Q.res.push(good?"ok":"bad");
+ if(good){Q.s++;Q.streak++;burst(bs[i])}else Q.streak=0;const last=Q.i==Q.l.length-1;
+ document.getElementById("nx").innerHTML=`<div class="say">🦊 ${good?pick(PRAISE)+(Q.streak>2?" Серия: "+Q.streak+" 🔥":""):pick(OOPS)+" Верный ответ: <b>"+esc(q.a)+"</b>"}</div><button class="chunk next" style="--c:#4a7dff;--d:#2f5fd6" onclick="next()">${last?"Узнать результат 🏆":"Дальше"}</button>`;
+ document.getElementById("nx").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement("span");s.className="pop";s.textContent=pick(["⭐","🎉","✨","💫"]);s.style.left=r.left+r.width/2+"px";s.style.top=r.top+r.height/2+"px";s.style.setProperty("--dx",Math.random()*240-120+"px");s.style.setProperty("--dy",Math.random()*-180-20+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function next(){Q.locked=false;Q.i++;Q.i>=Q.l.length?finish():show()}
+function finish(){const old=lvl(U.stars),p=Q.s/Q.l.length;U.stars+=Q.s;U.done[Q.k]=(U.done[Q.k]||0)+Q.l.length;save();
+ app.innerHTML=`<div class="res"><div class="big">${p>=.7?"🏆":"🌱"}</div><h1>${Q.s} из ${Q.l.length}</h1><div class="bubble">${lvl(U.stars)>old?"🎉 Новый уровень: "+lvl(U.stars)+"! ":""}${p==1?"Ни одной ошибки! Ты чемпион!":p>=.7?"Здорово получилось!":"Хорошая попытка. Давай ещё раз!"} Заработано: ${Q.s} ⭐</div></div><button class="chunk next" style="--c:#2bb673;--d:#1f8f58" onclick="start('${Q.k}')">Ещё раз</button><button class="chunk next" style="--c:#7c5cff;--d:#5a3fd6" onclick="home()">На главную</button>`;if(p>=.7)burst(document.querySelector(".big"))}
+
+applySeason();
+const cur=localStorage.getItem("leo_cur");if(cur&&USERS[cur]){U=USERS[cur];home()}else loginView();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
